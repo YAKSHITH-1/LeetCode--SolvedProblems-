@@ -1,13 +1,35 @@
+
 class Solution {
     public String reverseWords(String s) {
-     String Trimmedstr=s.trim();
 
-     String []strarr=Trimmedstr.split("\s+");
+        String result = "";
+        int i = s.length() - 1;
 
-     List<String> Liststr = Arrays.asList(strarr);
+        while (i >= 0) {
 
-     Collections.reverse(Liststr);
+            while (i >= 0 && s.charAt(i) == ' ') {
+                i--;
+            }
 
-     return String.join(" ",Liststr);   
+            if (i < 0) {
+                break;
+            }
+            int end = i;
+
+            while (i >= 0 && s.charAt(i) != ' ') {
+                i--;
+            }
+
+            int start = i + 1;
+
+            if (result.length() > 0) {
+                result += " ";
+            }
+            for (int j = start; j <= end; j++) {
+                result += s.charAt(j);
+            }
+        }
+
+        return result;
     }
 }
