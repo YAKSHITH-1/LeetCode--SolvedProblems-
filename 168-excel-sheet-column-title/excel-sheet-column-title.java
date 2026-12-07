@@ -1,20 +1,17 @@
 
 class Solution {
     public String convertToTitle(int columnNumber) {
-        StringBuilder result = new StringBuilder();
+        char[] result = new char[10];
+        int index = result.length - 1;
 
         while (columnNumber > 0) {
             columnNumber--;
 
-            int remainder = columnNumber % 26;
-
-            char ch = (char) ('A' + remainder);
-
-            result.append(ch);
+            result[index--] = (char) ('A' + columnNumber % 26);
 
             columnNumber /= 26;
         }
 
-        return result.reverse().toString();
+        return new String(result, index + 1, result.length - index - 1);
     }
 }
