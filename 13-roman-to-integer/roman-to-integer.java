@@ -1,31 +1,33 @@
 
+import java.util.HashMap;
+
 class Solution {
     public int romanToInt(String s) {
 
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        map.put('I', 1);
+        map.put('V', 5);
+        map.put('X', 10);
+        map.put('L', 50);
+        map.put('C', 100);
+        map.put('D', 500);
+        map.put('M', 1000);
+
         int result = 0;
-        int previous = 0;
 
-        for (int i = s.length() - 1; i >= 0; i--) {
+        for (int i = 0; i < s.length(); i++) {
 
-            int current = 0;
+            int current = map.get(s.charAt(i));
 
-            switch (s.charAt(i)) {
-                case 'I': current = 1; break;
-                case 'V': current = 5; break;
-                case 'X': current = 10; break;
-                case 'L': current = 50; break;
-                case 'C': current = 100; break;
-                case 'D': current = 500; break;
-                case 'M': current = 1000; break;
-            }
+            if (i + 1 < s.length() &&
+                current < map.get(s.charAt(i + 1))) {
 
-            if (current < previous) {
                 result -= current;
+
             } else {
                 result += current;
             }
-
-            previous = current;
         }
 
         return result;
