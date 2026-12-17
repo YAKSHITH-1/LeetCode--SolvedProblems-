@@ -1,45 +1,43 @@
 
 class Solution {
+    Boolean[][] memo;
+
     public boolean isMatch(String s, String p) {
-        int m = s.length();
-        int n = p.length();
+        memo = new Boolean[s.length() + 1][p.length() + 1];
 
-        boolean[][] dp = new boolean[m + 1][n + 1];
+        return solve(0, 0, s, p);
+    }
 
-        dp[0][0] = true;
+    private boolean solve(int i, int j, String s, String p) {
 
-        // Handle patterns like a*, a*b*, a*b*c*
-        for (int j = 2; j <= n; j++) {
-            if (p.charAt(j - 1) == '*') {
-                dp[0][j] = dp[0][j - 2];
-            }
+        if (memo[i][j] != null) {
+            return memo[i][j];
         }
 
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-
-                char sc = s.charAt(i - 1);
-                char pc = p.charAt(j - 1);
-
-                if (pc == '.' || pc == sc) {
-                    dp[i][j] = dp[i - 1][j - 1];
-                }
-
-                else if (pc == '*') {
-
-                    // Case 1: Use '*' as zero occurrences
-                    dp[i][j] = dp[i][j - 2];
-
-                    // Case 2: Use '*' for one or more occurrences
-                    char prev = p.charAt(j - 2);
-
-                    if (prev == '.' || prev == sc) {
-                        dp[i][j] = dp[i][j] || dp[i - 1][j];
-                    }
-                }
-            }
+        if (j == p.length()) {
+            return i == s.length();
         }
 
-        return dp[m][n];
+        boolean firstMatch = i < s.length() &&
+                (s.charAt(i) == p.charAt(j) || p.charAt(j) == '.');
+
+        boolean result;
+
+        if (j + 1 < p.length() && p.charAt(j + 1) == '*') {
+
+            // Case 1: Ignore current character and '*'
+            // Case 2: Match one character and stay at same pattern
+            result = solve(i, j + 2, s, p) ||
+                    (firstMatch && solve(i + 1, j, s, p));
+
+        } else {
+
+            // Move both string and pattern forward
+            result = firstMatch && solve(i + 1, j + 1, s, p);
+        }
+
+        memo[i][j] = result;
+
+        return result;
     }
 }
