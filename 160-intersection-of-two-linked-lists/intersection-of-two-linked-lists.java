@@ -13,17 +13,10 @@ public class Solution {
     public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
 Set<ListNode> set = new HashSet<>();
  ListNode currA = headA,currB= headB;
-  
-  while(currA!=null){
-    set.add(currA);
-    currA=currA.next;
-  }
-  while(currB!=null){
-    if(set.contains(currB)){
-        return currB;
-    }
-    currB=currB.next;
-  }
-  return null;
+while(currA!=currB){
+    currA=currA==null?headB:currA.next;
+     currB=currB==null?headA:currB.next;
+}
+return currB;
     }
 }
