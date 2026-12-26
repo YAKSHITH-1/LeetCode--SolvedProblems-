@@ -12,31 +12,25 @@ class Solution {
     public ListNode rotateRight(ListNode head, int k) {
         if(head==null||head.next==null) return head;
 
-        ListNode tail=null, curr=head;
-        int size=0;
+        ListNode tail=head;
+        int n=1;
 
-        while(curr!=null){
-            tail=curr;
-            curr=curr.next;
-            size++;
+        while(tail.next!=null){
+            tail=tail.next;
+            n++;
         }
 
-        int newK=k%size;
-        if(newK==0) return head;
+        k%=n;
+        if(k==0) return head;
 
-        int diff=size-newK;
-        int i=0;
-        curr=head;
-
-        while(i<diff-1){
-            curr=curr.next;
-            i++;
-        }
-
-        ListNode newHead=curr.next;
-        curr.next=null;
         tail.next=head;
 
-        return newHead;
+        for(int i=0;i<n-k;i++)
+            tail=tail.next;
+
+        head=tail.next;
+        tail.next=null;
+
+        return head;
     }
 }
