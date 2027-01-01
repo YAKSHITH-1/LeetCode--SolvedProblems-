@@ -9,15 +9,16 @@ class Solution {
         return sum;
     }
     public boolean isHappy(int n) {
-        Set<Integer> set = new HashSet<>();
-        while(n!=1){
-            if(set.contains(n)){
-                return false;
+int slow = n,fast=n;
 
-            }
-            set.add(n);
-            n = SumofDigits(n);
-        }
-        return true;
-    }
+while(true){
+    slow = SumofDigits(slow);
+    fast = SumofDigits(SumofDigits(fast));
+
+    if(fast == 1) return true;
+
+    if(slow == fast) return false;
+}
+
+}
 }
